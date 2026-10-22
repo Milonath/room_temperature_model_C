@@ -1,0 +1,11 @@
+# bibliothèque tierce (non versionnée)
+SuiteSparse/
+
+# énoncé du cours
+TP5.pdf
+
+# fichiers compilés
+*.o
+main
+
+.DS_Store
