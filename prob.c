@@ -1,12 +1,26 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
+#define piece 0
+#define porte 1
+#define fenetre 2
+#define out -1
 
-int prob(int m, int *n, int **ia, int **ja, double **a, double **b)
+int type (int mx, int ix, int iy) {
+    int k = (mx-1)/6; 
+    int my = k*5+1;
+    if (ix<0 || iy<0 || ix>=mx || iy>=my) return out;
+    else if (ix == 6*k && iy<=3*k && iy >=1*k) return porte;
+    else if(iy==5*k && ix>=1*k &&ix<=3*k)return fenetre;
+    else return piece;
+
+}
+
+int prob(int m, int *n, int **ia, int **ja, double **a, double **b) /* atteniotnici m est le nombre de points sur x (m = mx)*/
 /*
    But
    ===
-   Générer le système linéaire n x n 
+   Générer le systèmxxe linéaire n x n 
                           
                              Au = b                                   
 
@@ -38,7 +52,8 @@ int prob(int m, int *n, int **ia, int **ja, double **a, double **b)
 
 */
 {
-    int  nnz, ix, iy, ind;
+    int  nnz, ix, iy, ind, my, k;
+
     double invh2, Tp = 20.0;
 
     if(m <= 1) {
