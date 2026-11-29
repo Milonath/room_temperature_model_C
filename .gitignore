@@ -9,3 +9,9 @@ TP5.pdf
 main
 
 .DS_Store
+
+# Fichiers de plot
+carte.txt
+cmd.txt
+data.txt
+

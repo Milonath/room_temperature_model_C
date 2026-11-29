@@ -1,0 +1,1 @@
+void plot(int mx, double *x);

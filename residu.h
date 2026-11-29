@@ -1,0 +1,1 @@
+double residu(int *ia, int *ja, double *a, double *b, double *x, int n); 
