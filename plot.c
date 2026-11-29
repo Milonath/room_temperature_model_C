@@ -63,7 +63,9 @@ void plot(int mx, double *x){
 "set contour base       \n"             //IA    
 "set cntrparam levels incremental 1,2,19\n"     //IA
 "unset clabel\n"                        //IA
+//"set cbrange [0:80]\n"
 "splot 'data.txt' using 1:2:3 with pm3d notitle, 'data.txt' using 1:2:3 with lines nosurface lc 'black' notitle\n");          //IA
+
 fclose(carte);
 system("gnuplot -persistent carte.txt");
 

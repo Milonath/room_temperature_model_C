@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "prob.h"
-
+#include "rho.h"
 int type (int mx, int ix, int iy) {
     int k = (mx-1)/6; 
     int my = k*5+1;

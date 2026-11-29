@@ -4,19 +4,18 @@
 #include "umfpk.h"
 #include "time.h"
 #include "plot.h"
+#include "rho.h"  
 
 #include "residu.h"
 /* Fonction main */
- double rho(double x, double y){
-      return 0.0;
-  }
+
 
 int main(int argc, char *argv[])
 {
 
   /* déclarer les variables */
 
-  int mx = 19;
+  int mx = 505;
   int n, *ia, *ja; 
   double *a, *b, *x;
   double tc1, tc2, tw1, tw2;

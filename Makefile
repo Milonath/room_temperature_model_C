@@ -17,7 +17,7 @@ clean:
 	rm *.o 
 	rm main
 
-main: main.c prob.o time.o  umfpack.o residu.o plot.o
+main: main.c prob.o time.o umfpack.o residu.o plot.o rho.o
 	cc $(COPT) $^ -o $@ $(LIB)
 
 umfpack.o: umfpack.c

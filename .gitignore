@@ -15,3 +15,11 @@ carte.txt
 cmd.txt
 data.txt
 
+
+# debug / éditeur / système
+*.dSYM/
+*.out
+.vscode/
+*.swp
+*~
+._*
