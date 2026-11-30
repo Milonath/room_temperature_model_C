@@ -117,7 +117,7 @@ if((mx<7) || (mx-1)%6!=0){
     partie de la boucle qui construit la diagonale (les coefficients de la temp. au point (ix,iy))
              l'équation de la T ici est 4T - T_S - T_N - T_E - T_W = 0 (ou rho si radiateur)
 
-    partie de la boucle qui construit les coeff des points voisins de (ix,iy) 
+    partie de la boucle qui construit les coeff de  s points voisins de (ix,iy) 
              => on aura construit l'équation à 4 termes qui décrit la temp en chaque point (ix,iy)
             - si le voisin nord est OUT et les autres sont PIECE :
                 4T - 2*T_S - T_E - T_O = h^2*rho

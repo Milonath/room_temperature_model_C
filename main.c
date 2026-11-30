@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
   double norm_res = residu( ia,  ja,  a,  b,  x,  n); 
   printf("\nRésidu : %e \n", norm_res);
 
-plot(mx, x);
+  plot(mx, x);
   /* libérér la mémoire */
 
   free(ia); free(ja); free(a); free(b); free(x);
