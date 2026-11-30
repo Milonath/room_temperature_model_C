@@ -52,7 +52,7 @@ donc il faut voir 'de combien de carrés mon point est- il un coin ?
 */
 
 
-double calculer_poids(int mx, double* w, int n){
+void calculer_poids(int mx, double* w, int n){
     int k = (mx-1)/6; 
     int my = k*5+1;
     int num = 0.0;

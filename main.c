@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
  
   /* générér le problème */
 
-  if (prob(mx, &n, &ia, &ja, &a, &b, rho))
+  if (prob(mx, &n, &ia, &ja, &a, &b, rho_fenetre))
      return 1;
   printf("\nPROBLEM: ");
   printf("mx = %5d   n = %8d  nnz = %9d\n", mx, n, ia[n] );
@@ -55,5 +55,20 @@ int main(int argc, char *argv[])
 
   free(ia); free(ja); free(a); free(b); free(x);
   return 0;
+
+//optimiser la puissance (raisonnement) : 
+/*
+1. la temp en chaque point de la pièce peu être vue comme une addition entre une température T0 et TR (radiateur)
+2. dans (EDP), on voit que l'échauffement apporté par le radiateur et directement proportionnel à la températur
+=> Tr(2*rho) = 2Tr(rho)
+3. On peut alors voir la T° en chaque point comme suit : T = T0 + alpha*Puissance, où la puissance se calcule par unité de hauteur
+et alpha est la solution du même problème mais pour une puissance de 1J/m qu'on peut résoudre dès qu'on connaît T0. 
+4. On calcule la variance dans la pièce en fonction de la puissance : 
+  Var(T) = Var(T0 + alpha*P)= Var(T0) + P^2*Var(alpha) + 2PCov(T0,alp ha)
+5. On minimise ce polynôme : P'(puissance optimale) = Cov(T0,alpha)/Var(alpha);
+*/
+
+
+
 }
 
