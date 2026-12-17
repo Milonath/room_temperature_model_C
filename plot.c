@@ -3,6 +3,7 @@
 #include "prob.h"
 #include <math.h> // pour le NAN
 
+// la structure du main : 
 void plot(int mx, double *x){
     int k = (mx-1)/6; 
     int my = k*5+1;
@@ -52,6 +53,7 @@ void plot(int mx, double *x){
 "set ylabel 'y [m]'\n"
 "set zlabel 'T [°C]'\n"
 "set view equal xy\n"
+"set view 50, 220\n"
 "splot 'data.txt' using 1:2:3 with pm3d notitle \n");
     fclose(cmd);
     system("gnuplot -persistent cmd.txt");
@@ -63,7 +65,7 @@ void plot(int mx, double *x){
 "set contour base       \n"             //IA    
 "set cntrparam levels incremental 1,2,19\n"     //IA
 "unset clabel\n"                        //IA
-//"set cbrange [0:80]\n"
+//"set cbrange [0:30]\n"
 "splot 'data.txt' using 1:2:3 with pm3d notitle, 'data.txt' using 1:2:3 with lines nosurface lc 'black' notitle\n");          //IA
 
 fclose(carte);
@@ -78,7 +80,7 @@ Il y a les CB de Neumann (les murs doivent ne pas transférer de chaleur, ∂T/�
 => on doit pas avoir de variations perpendiculairement aux murs => on trace les lignes isothermes et on vérifier qu'elles sont 
 perpendicualires aux murs en parallèles aux fenetres et porte. 
 
-l'affichage des isothermes se fait en ouvrant gnuplot dans le terminal et en tapant à la suite:
+l'affichage des isothermes se fait automatiquement :
 set view map                        IA
 set size ratio -1                   IA
 set xlabel 'x [m]'                  IA    

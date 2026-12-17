@@ -22,7 +22,7 @@ if((mx<7) || (mx-1)%6!=0){
 /*
    But
    ===
-   Générer le systèmxxe linéaire n x n 
+   Générer le système linéaire n x n 
                           
                              Au = b                                   
 
@@ -30,13 +30,10 @@ if((mx<7) || (mx-1)%6!=0){
    régulière m x m de l'équation de Poisson à deux dimensions
               
             d    d        d    d
-         - == ( == u ) - == ( == u )  = 0     sur [0,1] x [0,1]
+         - == ( == u ) - == ( == u )  = 0     
            dx   dx       dy   dy
 
-  avec les conditions aux limites de Dirichlet
-         
-         u = 20     sur (0,y)                 , avec 0 <=  y  <= 1
-         du/dn = 0  sur (1,y), (x,0) et (x,1) , avec 0 <= x,y <= 1 .
+
 
   La numérotation des inconnues est lexicographique, la direction x étant 
   parcourue avant celle de y. La matrice A est retournée dans le format 
@@ -56,7 +53,7 @@ if((mx<7) || (mx-1)%6!=0){
 
     int  nnz, ix, iy, my, k,compteur, *indx, ind; 
 
-    double invh2, Tp = 20.0, h, Tf = 0.0;
+    double invh2, h;
     k = (mx-1)/6; 
     my = k*5+1;
     h = 6.0/(mx-1);
@@ -162,17 +159,17 @@ if((mx<7) || (mx-1)%6!=0){
                     nnz++;
                 }
                 else if(sud == PORTE && nord == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tp; 
+                    (*b)[ind]+= 2.0 * invh2 *TP; 
                 }
                 else if(sud == FENETRE && nord == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tf;
+                    (*b)[ind]+= 2.0 * invh2 *TF;
 
                 }
                 else if(sud == FENETRE){
-                    (*b)[ind]+=1.0 * invh2 *Tf;
+                    (*b)[ind]+=1.0 * invh2 *TF;
                 }
                 else if(sud == PORTE){
-                    (*b)[ind]+=1.0 * invh2 *Tp;
+                    (*b)[ind]+=1.0 * invh2 *TP;
                 }
 
                  //traitement du voisin ouest
@@ -188,17 +185,17 @@ if((mx<7) || (mx-1)%6!=0){
                     nnz++;
                 }
                 else if(ouest == PORTE && est == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tp; 
+                    (*b)[ind]+= 2.0 * invh2 *TP; 
                 }
                 else if(ouest == FENETRE && est == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tf;
+                    (*b)[ind]+= 2.0 * invh2 *TF;
 
                 }
                 else if(ouest == FENETRE){
-                    (*b)[ind]+=1.0 * invh2 *Tf;
+                    (*b)[ind]+=1.0 * invh2 *TF;
                 }
                 else if(ouest == PORTE){
-                    (*b)[ind]+=1.0 * invh2 *Tp;
+                    (*b)[ind]+=1.0 * invh2 *TP;
                 }
 
                 (*a)[nnz] = 4.0 * invh2;
@@ -219,17 +216,17 @@ if((mx<7) || (mx-1)%6!=0){
                     nnz++;
                 }
                 else if(est == PORTE && ouest == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tp; 
+                    (*b)[ind]+= 2.0 * invh2 *TP; 
                 }
                 else if(est == FENETRE && ouest == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tf;
+                    (*b)[ind]+= 2.0 * invh2 *TF;
 
                 }
                 else if(est == FENETRE){
-                    (*b)[ind]+=1.0 * invh2 *Tf;
+                    (*b)[ind]+=1.0 * invh2 *TF;
                 }
                 else if(est == PORTE){
-                    (*b)[ind]+=1.0 * invh2 *Tp;
+                    (*b)[ind]+=1.0 * invh2 *TP;
                 }
 
 
@@ -246,17 +243,17 @@ if((mx<7) || (mx-1)%6!=0){
                     nnz++;
                 }
                 else if(nord == PORTE && sud == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tp; 
+                    (*b)[ind]+= 2.0 * invh2 *TP; 
                 }
                 else if(nord == FENETRE && sud == OUT){
-                    (*b)[ind]+= 2.0 * invh2 *Tf;
+                    (*b)[ind]+= 2.0 * invh2 *TF;
 
                 }
                 else if(nord == FENETRE){
-                    (*b)[ind]+=1.0 * invh2 *Tf;
+                    (*b)[ind]+=1.0 * invh2 *TF;
                 }
                 else if(nord == PORTE){
-                    (*b)[ind]+=1.0 * invh2 *Tp;
+                    (*b)[ind]+=1.0 * invh2 *TP;
                 }    
             
         }

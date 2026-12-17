@@ -1,0 +1,1 @@
+int solve_superlu(int n, int *ia, int *ja, double *a, double *b, double *x);   /* IA */

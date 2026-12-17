@@ -33,7 +33,7 @@ moments «proches» dans le temps; c’est-à-dire avoir une localité temporell
 donc ici, 
 - dans la boucle j, les valeurs de a et ja sont parcourues de manière consécutives (1,2,3...)
 - toujours dans le boucle j, les valeurs dex qu'on utilise sont pas consécutives. Malgré cela, 
-    le cache L1 d'un mac M4 fait plusieurs centaines de Ko (pour un cache de 100 Ko, on peut stocker 12500 doubles)
+    le cache L1 d'un mac M4 fait environs une centaine de Ko (pour un cache de 100 Ko, on peut stocker 12500 doubles)
     donc on peut stocker dans le cache les variables consécutives x[ja[j]], x[ja[j]+1], x[ja[j]+2]... car on les utiliser de toute manère dans les opérations suivantes
     ex : pour la ligne 6 : Ligne 6 : on lit x[1], x[5], x[6], x[7], x[10].
             et pour la ligne 7 : on lit Ligne 7 : on a besoin de x[2], x[6], x[7], x[8], x[11].
